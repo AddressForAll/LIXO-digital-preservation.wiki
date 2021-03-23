@@ -1,5 +1,42 @@
 Usando `pip3 install chevron` e [Mustache](https://en.wikipedia.org/wiki/Mustache_(template_system)) para os templates de makefile.
 
+```sql
+-- BOX_AREA in km2 = select round(st_area(ST_OrientedEnvelope(st_collect(ST_Transform(geom,4326))),true)/1000000,1) as box_km2 FROM eixos;
+
+-- Charateristic size, c, and its statistical profile on the geometric transformation.
+-- LINE: 
+SELECT  COUNT(*)  n, -- box_area? box_diagonal
+        round( SUM(c_orig) )  c_orig_tot,
+        round( SUM(c_transf) )  c_transf_tot,
+        round( PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY c_orig) )  c_orig_mdn,        
+        round( SUM(abs(diff)) )  diff_tot,
+        round( PERCENTILE_CONT(0.50) WITHIN GROUP (ORDER BY (diff)) , 3)  diff_mdn,
+        round( AVG(abs(diff)) , 3)  diff_avg,
+        round( STDDEV_POP(diff) , 3)  diff_dev,
+        round( MAX( diff_perc ) , 4)  diff_perc_max,
+        round( AVG( diff_perc ) , 4)  diff_perc_avg, 
+        round( STDDEV_POP( diff_perc ) , 4)  diff_perc_dev
+FROM (
+        SELECT *, c_orig-c_transf AS diff,
+               100*abs(c_orig-c_transf)/c_orig AS diff_perc
+        FROM (
+           SELECT st_length(geom) c_orig,
+                  st_length(ST_Transform(geom,4326),true) c_transf 
+           FROM eixos
+           WHERE geom IS NOT NULL
+        ) t1
+) t2
+WHERE c_orig>0.0;
+
+-- ST_Envelope(union
+-- POLY = ST_Area, diff(POINT) = ST_Distance(orig,transf) 
+```
+
+Exemplo de Santos, pk22. *box_km2 = 636.1*.
+
+  n   | c_orig_tot | c_transf_tot | c_orig_mdn | diff_tot | diff_mdn | diff_avg | diff_dev | diff_perc_max | diff_perc_avg | diff_perc_dev 
+------|------------|--------------|------------|----------|----------|----------|----------|---------------|---------------|---------------
+ 9521 |    1473890 |      1474479 |         87 |      589 |   -0.035 |    0.062 |    0.110 |        0.0400 |        0.0400 |        0.0000
 
 ## Lembretes
 
