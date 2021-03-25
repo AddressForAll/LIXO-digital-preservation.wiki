@@ -1,4 +1,6 @@
-Obtendo os códigos de país
+## Admin2
+
+Obtendo os códigos de país (admin_level=2).
 
 1. [Query SparQL Wikidata](https://query.wikidata.org/#%23%20Countries%20and%20its%20codes%0ASELECT%20%3Fcode%20%28MAX%28%3Fnum%29%20as%20%3Fisonum%29%20%3Fitem%20%3FitemLabel%20%28MIN%28%3FofficialLab%29%20as%20%3FnativeName%29%20%0A%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0A%20%20%20%20%20%20%23%28MAX%28%3FosmId%29%20as%20%3FosmId_max%29%0A%20%20%20%20%20%20%28MIN%28%3Ftel%29%20as%20%3Ftel_ccc%29%0AWHERE%0A%7B%0A%20%20%3Fitem%20wdt%3AP297%20%3Fcode.%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP299%20%3Fnum.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP1705%20%3FofficialLab.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP474%20%3Ftel%20.%7D%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%22.%20%7D%20%20%0A%7D%0AGROUP%20BY%20%3Fcode%20%20%3Fitem%20%3FitemLabel%0AORDER%20BY%20%3Fcode) and save CSV as `jurisdictions_int.csv`.
 
@@ -59,14 +61,17 @@ INSERT INTO optim.jurisdiction (
 DROP TABLE tmp1_jur;
 ```
 
+## Venezuela Admin4 and Admin8
 
 
+## Peru Admin4 and Admin8
 
 
+----
 
+## Lembretes
 
-
+```
 alter table optim.jurisdiction add column name_en text; 
 update optim.jurisdiction set name_en='Brazil', ddd=55, lexlabel='br' where abbrev='BR' and osm_id=59470;
-
-59470
+```
