@@ -17,9 +17,9 @@ Nomes de *git* conforme os códigos ISO2 de cada país e status na listagem prin
 
 ## Status corrente
 
-Em março de 2021 os seguintes repositórios encontram-se em uso ou em preparação:
+Em março de 2021 os seguintes repositórios encontram-se *em uso* ou *em preparação* conforme metas e especificações:
 
-Implementado | Em uso | Inicio uso | Link
+Preparado | Em uso | Inicio uso | Link
 -------------|--------|------------|-------
 75%          |50%     | 2020-12    | http://git.AddressForAll.org/digital-preservation
 75%          |25%     | -    | http://git.AddressForAll.org/digital-preservation-BR
