@@ -59,6 +59,14 @@ INSERT INTO optim.jurisdiction (
 ) t where abbrev!='BR' and osm_id NOT IN (5441968,2323309);
 
 DROP TABLE tmp1_jur;
+
+COPY (
+  select osm_id, jurisd_base_id, name_en, name, abbrev, ddd as ccc,
+   iif( abbrev='BR', 'ACTIVE'::text, iif(abbrev in ('CL', 'CO', 'EC', 'PE', 'VE'), 'PREPARING'::text, 'backlog') ) as status_dataset
+  from  optim.jurisdiction 
+  where admin_level=2
+) TO '/tmp/pg_io/jurisdic_int-out.csv' CSV HEADER;
+
 ```
 
 ## Venezuela Admin4 and Admin8
