@@ -20,6 +20,13 @@ Link | Nome da subdivisão | name_en| Número de itens
 [ISO_3166-2:PE](https://en.wikipedia.org/wiki/ISO_3166-2:PE)|[Departamentos del Peru](https://es.wikipedia.org/wiki/Departamentos_del_Per%C3%BA)|Regions|25+1
 [ISO_3166-2:VE](https://en.wikipedia.org/wiki/ISO_3166-2:VE)|[Estados](https://en.wikipedia.org/wiki/States_of_Venezuela) ou [Entidades federales](https://es.wikipedia.org/wiki/Anexo:Entidades_federales_de_Venezuela) ou [Dependencias federales](https://es.wikipedia.org/wiki/Dependencias_federales_de_Venezuela)|States|23+1+1
 
-Todas as subdivisões correspondem ao conceito de [estados federados](https://es.wikipedia.org/wiki/Estado_federado).
+Nenhuma delas apresentou risco de ambiguidade com outra denominação ou critério de subdivisão. As ambiguidades terminológicas, como na Venezuela, não afetam os critérios ou metadados adotados. Nem todas as subdivisões correspondem ao conceito de [estados federados](https://es.wikipedia.org/wiki/Estado_federado).
+
+## Importação Wikidata
+
+Na Wikidata os *códigos ISO 3166-2* são expressos pela propriedade [P300](https://www.wikidata.org/wiki/Property:P300). Tomando como referência o Brasil, os metadados mínimos para uma subdivisão ISO de primeiro nível.
+ 
+* [query CL](https://query.wikidata.org/#%23Regions%20of%20Chile%20%0ASELECT%20%3Fcode%20%3Fitem%20%3FitemLabel%20%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ298%20%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22%5BAUTO_LANGUAGE%5D%2Cen%22.%20%7D%0A%7D%20ORDER%20BY%20%3Fcode%0A)
+* ...
 
  
