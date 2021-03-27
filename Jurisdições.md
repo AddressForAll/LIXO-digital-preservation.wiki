@@ -61,15 +61,12 @@ INSERT INTO optim.jurisdiction (
 DROP TABLE tmp1_jur;
 
 COPY (
-  select abbrev, osm_id, jurisd_base_id, name_en, name, ddd as ccc,
+  select abbrev, osm_id, jurisd_base_id, name_en, name, wikidata_id, ddd as ccc,
    iif( abbrev='BR', 'ACTIVE'::text, iif(abbrev in ('CL', 'CO', 'EC', 'PE', 'VE'), 'PREPARING'::text, 'backlog') ) as status_dataset
   from  optim.jurisdiction 
   where admin_level=2
   order by abbrev
 ) TO '/tmp/pg_io/jurisdic_int-out.csv' CSV HEADER;
-
-
-
 ```
 
 ## Países Admin4 and Admin8
