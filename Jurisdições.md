@@ -72,10 +72,8 @@ COPY (
 
 ```
 
-## Venezuela Admin4 and Admin8
-
-
-## Peru Admin4 and Admin8
+## Países Admin4 and Admin8
+Ver [[Preparo financiado pela MS Latam5]].
 
 
 ----
