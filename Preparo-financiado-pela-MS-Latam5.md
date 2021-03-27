@@ -1,12 +1,12 @@
 Cinco países eleitos na iniciativa MS-Latam5:
 
-abbrev |jurisd_base_id|name_en
--------|--------------|-----
-CL|152|Chile
-CO|170|Colombia
-EC|218|Ecuador
-PE|604|Peru
-VE|862|Venezuela
+abbrev |jurisd_base_id|name_en|WikidataID
+-------|--------------|-----|----
+CL|152|Chile|?
+CO|170|Colombia|Q739
+EC|218|Ecuador|
+PE|604|Peru|
+VE|862|Venezuela|
 
 ## Preparo dos países
 
@@ -27,6 +27,8 @@ Nenhuma delas apresentou risco de ambiguidade com outra denominação ou critér
 Na Wikidata os *códigos ISO 3166-2* são expressos pela propriedade [P300](https://www.wikidata.org/wiki/Property:P300). Tomando como referência o Brasil, os metadados mínimos para uma subdivisão ISO de primeiro nível.
  
 * [query CL](https://query.wikidata.org/#%23Regions%20of%20Chile%20%0ASELECT%20%3Fcode%20%3Fitem%20%3FitemLabel%20%0A%20%20%20%20%20%20%20%28MIN%28%3Fcutcode%29%20as%20%3Fcut%29%20%0A%20%20%20%20%20%20%20%28MIN%28%3FofficialLab%29%20as%20%3FnativeName%29%20%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0A%20%20%20%20%20%20%20%28MIN%28%3Ftel%29%20as%20%3Fddd%29%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ298%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP6929%20%3Fcutcode.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP1705%20%3FofficialLab.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP474%20%3Ftel%20.%7D%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Ces%22.%20%7D%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3FitemLabel%0AORDER%20BY%20%3Fcode%0A) - falta nome nativo. DDD não faz sentido.
+
+* [query CO](https://query.wikidata.org/#%23Regions%20of%20Chile%20%0ASELECT%20%3Fcode%20%3Fitem%20%3FitemLabel%20%0A%20%20%20%20%20%20%20%23%28MIN%28%3Fcutcode%29%20as%20%3Fcut%29%20%0A%20%20%20%20%20%20%20%28MIN%28%3FofficialLab%29%20as%20%3FnativeName%29%20%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0A%20%20%20%20%20%20%20%23%28MIN%28%3Ftel%29%20as%20%3Fddd%29%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ739%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP6929%20%3Fcutcode.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP1705%20%3FofficialLab.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP474%20%3Ftel%20.%7D%0A%20%20SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22en%2Ces%22.%20%7D%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3FitemLabel%0AORDER%20BY%20%3Fcode%0A) - faltam alguns nomes nativos
 
 * ...
 
