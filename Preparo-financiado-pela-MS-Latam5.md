@@ -36,14 +36,14 @@ Na Wikidata os *códigos ISO 3166-2* são expressos pela propriedade [P300](http
 
 * [query VE](https://query.wikidata.org/#%23Regions%20of%20Venezuela%20%0ASELECT%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0AWHERE%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ717%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP844%20%3Flocode%20.%7D%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_en%20filter%20%28lang%28%3Flabel_en%29%20%3D%20%22en%22%29.%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_es%20filter%20%28lang%28%3Flabel_es%29%20%3D%20%22es%22%29.%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP473%20%3FLDCode.%7D%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0AORDER%20BY%20%3Fcode%0A) - nao tem local_id
 
-
 ## Verificação das fontes do OSM
 * CL: ...
 * CO: https://data.humdata.org/dataset/colombia-administrative-boundaries-levels-0-3/resource/2a98acd7-6a3f-4deb-9f1b-e00d8d4c709d
-
 
 ## Lembretes
 * https://www.wikidata.org/wiki/Wikidata:Map_data
 * lang oficial ou mais usada da região https://www.wikidata.org/wiki/Property:P2936
 * area https://www.wikidata.org/wiki/Property:P2046
 * https://www.wikidata.org/wiki/Property:P8119
+* locator https://www.wikidata.org/wiki/Property:P242
+
