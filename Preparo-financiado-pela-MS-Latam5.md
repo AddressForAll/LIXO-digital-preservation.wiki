@@ -2,11 +2,11 @@ Cinco países eleitos na iniciativa MS-Latam5:
 
 abbrev |jurisd_base_id|name_en|WikidataID|Subdivisões até cidade
 -------|--------------|-----|----|----
-CL|152|Chile|Q298|
-CO|170|Colombia|Q739|
-EC|218|Ecuador|Q736|
-PE|604|Peru|Q419|Región, Provincia, Distrito
-VE|862|Venezuela|Q717|
+CL|152|Chile|Q298|Região, Província, Comuna
+CO|170|Colombia|Q739|Departamento, Município
+EC|218|Ecuador|Q736|...
+PE|604|Peru|Q419|Região, Província, Distrito
+VE|862|Venezuela|Q717|...
 
 As subdivisões até a escala de "cidade" podem variar, no Brasil temos estados e municíos; no Peru há uma divisão intermediária, a província.
 
