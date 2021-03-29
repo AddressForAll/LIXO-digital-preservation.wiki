@@ -26,10 +26,10 @@ Nenhuma delas apresentou risco de ambiguidade com outra denominação ou critér
 
 ## Importação Wikidata
 
-Na Wikidata os *códigos ISO 3166-2* são expressos pela propriedade [P300](https://www.wikidata.org/wiki/Property:P300). Tomando como referência o Brasil, os metadados mínimos para uma subdivisão ISO de primeiro nível.
- 
-* [query CL](https://query.wikidata.org/#%23Regions%20of%20Chile%20%0ASELECT%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%20%0A%20%20%20%20%20%20%20%28MIN%28%3Fcutcode%29%20as%20%3Flocal_id%29%20%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0A%20%20%20%20%20%20%20%28%27%27%20as%20%3Fldc%29%20%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ298%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP6929%20%3Fcutcode.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_en%20filter%20%28lang%28%3Flabel_en%29%20%3D%20%22en%22%29.%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_es%20filter%20%28lang%28%3Flabel_es%29%20%3D%20%22es%22%29.%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0AORDER%20BY%20%3Fcode%0A) - code,item,label_en,label_es,local_id,osmId_min <br/>revisado. Local_id é CUT.
+Na Wikidata os *códigos ISO 3166-2* são expressos pela propriedade [P300](https://www.wikidata.org/wiki/Property:P300). Tomando como referência o Brasil, os metadados mínimos para uma subdivisão ISO de primeiro nível...
 
+Exemplo do Chile:   [query CL](https://query.wikidata.org/#%23Regions%20of%20Chile%20%0ASELECT%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%20%0A%20%20%20%20%20%20%20%28MIN%28%3Fcutcode%29%20as%20%3Flocal_id%29%20%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0A%20%20%20%20%20%20%20%28%27%27%20as%20%3Fldc%29%20%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ298%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP6929%20%3Fcutcode.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_en%20filter%20%28lang%28%3Flabel_en%29%20%3D%20%22en%22%29.%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_es%20filter%20%28lang%28%3Flabel_es%29%20%3D%20%22es%22%29.%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0AORDER%20BY%20%3Fcode%0A) - code,item,label_en,label_es,local_id,osmId_min <br/>revisado. Local_id é CUT.
+<!--
 * [query CO](https://query.wikidata.org/#%23Regions%20of%20Colombia%20%0ASELECT%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0AWHERE%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ739%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_en%20filter%20%28lang%28%3Flabel_en%29%20%3D%20%22en%22%29.%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_es%20filter%20%28lang%28%3Flabel_es%29%20%3D%20%22es%22%29.%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP6929%20%3Fcutcode.%7D%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP1705%20%3FnativeName.%7D%0A%20%20%23SERVICE%20wikibase%3Alabel%20%7B%20bd%3AserviceParam%20wikibase%3Alanguage%20%22es%22.%20%7D%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0AORDER%20BY%20%3Fcode%0A) - code,item,label_en,label_es,osmId_min<br/>revisado, nao tem local_id
 
 * [query EC](https://query.wikidata.org/#%23Regions%20of%20Ecuador%20%0ASELECT%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0A%20%20%20%20%20%20%20%28MIN%28%3FLDCode%29%20as%20%3Fldc%29%0AWHERE%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ736%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_en%20filter%20%28lang%28%3Flabel_en%29%20%3D%20%22en%22%29.%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_es%20filter%20%28lang%28%3Flabel_es%29%20%3D%20%22es%22%29.%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP6929%20%3Fcutcode.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP473%20%3FLDCode.%7D%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0AORDER%20BY%20%3Fcode%0A) - code,item,label_en,label_es,osmId_min,ldc<br/>revisado, tem postal code hierarquisado (P281), tem LDC (P473),  não tem local_id.
@@ -38,50 +38,101 @@ Na Wikidata os *códigos ISO 3166-2* são expressos pela propriedade [P300](http
 
 * [query VE](https://query.wikidata.org/#%23Regions%20of%20Venezuela%20%0ASELECT%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0AWHERE%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ717%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP844%20%3Flocode%20.%7D%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_en%20filter%20%28lang%28%3Flabel_en%29%20%3D%20%22en%22%29.%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_es%20filter%20%28lang%28%3Flabel_es%29%20%3D%20%22es%22%29.%0A%20%20%23OPTIONAL%7B%3Fitem%20wdt%3AP473%20%3FLDCode.%7D%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0AORDER%20BY%20%3Fcode%0A) - code,item,label_en,label_es,osmId_min<br/> revisado. nao tem local_id
 
+-->
+Script `curl` no bash com chamada SparQL Wikidata, generalizado como template `getWikidata.mustache`:
+```mustache
+##
+## _Qiso2_{{code}}_
+## {{name}}, first administrative subdivisions and its ISO 3166-2 codes
+##
+
+curl -o wdquery-{{code}}.csv -G 'https://query.wikidata.org/sparql' \
+     --header "Accept: text/csv"  \
+     --data-urlencode query="
+SELECT ?code ?item ?label_en ?label_es
+       ({{#local_prop}}MIN(?numcod){{/local_prop}}{{^local_prop}}''{{/local_prop}} as ?local_id)
+       (MIN(?osmId) as ?osmId_min)
+       (MIN(?LDCode) as ?ldc)
+WHERE
+{
+  ?item wdt:P300 ?code.
+  ?item wdt:P17 wd:{{country_wd_id}}
+  OPTIONAL{?item wdt:P402 ?osmId .}
+  OPTIONAL{?item wdt:P473 ?LDCode.}
+  {{#local_prop}}OPTIONAL{?item wdt:{{local_prop}} ?numcod .} {{/local_prop}}
+  ?item rdfs:label ?label_en filter (lang(?label_en) = 'en').
+  ?item rdfs:label ?label_es filter (lang(?label_es) = 'es').
+}
+GROUP BY ?code ?item ?label_en ?label_es
+ORDER BY ?code
+"
+```
+Rodando o template com cada uma das configurações inline:
+
+```sh
+python3 run_mustache.py --json_inline='{"code":"CL","country_wd_id":"Q298","name":"Chile","local_prop":"P6929"}' \
+   -t getWikidata.mustache > getWikidata.sh
+python3 run_mustache.py  --json_inline='{"code":"CO","country_wd_id":"Q739","name":"Colombia"}' \
+   -t getWikidata.mustache >> getWikidata.sh
+python3 run_mustache.py  --json_inline='{"code":"EC","country_wd_id":"Q736","name":"Ecuador"}' \
+   -t getWikidata.mustache >> getWikidata.sh
+python3 run_mustache.py  --json_inline='{"code":"PE","country_wd_id":"Q419","name":"Peru","local_prop":"P844"}' \
+   -t getWikidata.mustache >> getWikidata.sh
+python3 run_mustache.py  --json_inline='{"code":"VE","country_wd_id":"Q717","name":"Venezuela"}' \
+   -t getWikidata.mustache >> getWikidata.sh
+
+mv getWikidata.sh /tmp/pg_io/
+cd /tmp/pg_io/
+sh getWikidata.sh   # gera cada um dos arquivos "wdquery-{{code}}.csv"
+```
+
 Exportação: 
 
-1. Exportando como CSV, arquivos CL-wdquery.csv  CO-wdquery.csv  EC-wdquery.csv  PE-wdquery.csv  VE-wdquery.csv.
+1. Ao rodar `getWikidata.sh` são criados os arquivos CSV: CL-wdquery.csv  CO-wdquery.csv  EC-wdquery.csv  PE-wdquery.csv  VE-wdquery.csv.
 2. SQL Load: 
 ```sql
+DROP TABLE tmp1_jur;
 CREATE TABLE tmp1_jur (
-   code text,item text,label_en text,label_es text, local_id bigint, osmId_min bigint
+   code text,item text,label_en text,label_es text, local_id text, osmId_min bigint, ldc text
 );
-CREATE TABLE tmp2_jur (
-   code text,item text,label_en text,label_es text,osmId_min bigint
-);
-CREATE TABLE tmp3_jur (
-   code text,item text,label_en text,label_es text,osmId_min bigint
-);
-DELETE FROM tmp1_jur;
-COPY tmp1_jur FROM '/tmp/pg_io/CL-wdquery.csv' CSV HEADER;
-DELETE FROM tmp2_jur;
-COPY tmp2_jur FROM '/tmp/pg_io/CO-wdquery.csv' CSV HEADER;
-----
-INSERT INTO optim.jurisdiction (
+
+PREPARE tmp1_ins_select (text) AS
+  INSERT INTO optim.jurisdiction (
    osm_id, jurisd_base_id, jurisd_local_id, name, parent_abbrev, abbrev, wikidata_id, lexlabel,
    isolabel_ext, ddd, info,admin_level,parent_id, name_en
-   )
-   code ,item ,label_en ,label_es , local_id , osmId_min 
- SELECT COALESCE(osm_id,-wikidata_id), jurisd_base_id, jurisd_local_id, name, parent_abbrev, abbrev, wikidata_id, lexlabel,
-   isolabel_ext, ddd, info,admin_level,parent_id, name_en
- FROM (
-   SELECT osmId_min::bigint as osm_id,
-        iif(isonum ~ '^\d+$',isonum::int, -((ascii(code)-65)*26+ascii(substr(code,2))-65)) jurisd_base_id,
-        0 as jurisd_local_id,
-        COALESCE(nativeName,itemLabel) as name,
-        'int' as parent_abbrev,
-        code as abbrev, 
-        replace(item,'http://www.wikidata.org/entity/Q','')::bigint wikidata_id,
-        lower(code) as lexlabel,
+ )
+ SELECT COALESCE(osm_id,-wikidata_id),
+        t2.jurisd_base_id,        
+        iif(local_id is not null,local_id::bigint, wikidata_id) jurisd_local_id,
+        COALESCE(label_es,label_en) as name,
+        t2.pabbrev as parent_abbrev,
+        abbrev_code as abbrev, 
+        wikidata_id,
+        lower(abbrev_code) as lexlabel, -- replace(lower(code,'-',';'))
         code as isolabel_ext, 
-        replace(tel_ccc,'+','')::int as ddd,
+        null as ddd,                    -- replace(tel_ccc,'+','')::int
         NULL::jsonb as info, 
         2 as admin_level,
         NULL::bigint as parent_id,
-        itemLabel as name_en
-  FROM tmp1_jur
-) t;
-
+        label_en as name_en
+  FROM (
+    SELECT *,  regexp_replace(code,'^[A-Z][A-Z]\-','') as abbrev_code,
+           replace(item,'http://www.wikidata.org/entity/Q','')::bigint wikidata_id
+    FROM tmp1_jur
+  ) t1, (
+    SELECT jurisd_base_id, abbrev as pabbrev FROM optim.jurisdiction WHERE admin_level=2 AND abbrev=$1
+  ) t2;
+-----
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/CL-wdquery.csv' CSV HEADER;
+ EXECUTE tmp1_ins_select('CL');
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/CO-wdquery.csv' CSV HEADER;
+ EXECUTE tmp1_ins_select('CO');
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/EC-wdquery.csv' CSV HEADER;
+ EXECUTE tmp1_ins_select('EC');
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/PE-wdquery.csv' CSV HEADER;
+ EXECUTE tmp1_ins_select('PE');
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/VE-wdquery.csv' CSV HEADER;
+ EXECUTE tmp1_ins_select('VE');
 ```
 
 ## Verificação das fontes do OSM
