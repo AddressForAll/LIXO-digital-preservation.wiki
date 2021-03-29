@@ -26,6 +26,8 @@ Nenhuma delas apresentou risco de ambiguidade com outra denominação ou critér
 
 ## Importação Wikidata
 
+Depois de `pip3 install chevron`.
+
 Na Wikidata os *códigos ISO 3166-2* são expressos pela propriedade [P300](https://www.wikidata.org/wiki/Property:P300). Tomando como referência o Brasil, os metadados mínimos para uma subdivisão ISO de primeiro nível...
 
 Exemplo do Chile:   [query CL](https://query.wikidata.org/#%23Regions%20of%20Chile%20%0ASELECT%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%20%0A%20%20%20%20%20%20%20%28MIN%28%3Fcutcode%29%20as%20%3Flocal_id%29%20%0A%20%20%20%20%20%20%20%28MIN%28%3FosmId%29%20as%20%3FosmId_min%29%0A%20%20%20%20%20%20%20%28%27%27%20as%20%3Fldc%29%20%0AWHERE%20%0A%7B%0A%20%20%3Fitem%20wdt%3AP300%20%3Fcode.%0A%20%20%3Fitem%20wdt%3AP17%20wd%3AQ298%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP6929%20%3Fcutcode.%7D%0A%20%20OPTIONAL%7B%3Fitem%20wdt%3AP402%20%3FosmId%20.%7D%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_en%20filter%20%28lang%28%3Flabel_en%29%20%3D%20%22en%22%29.%0A%20%20%3Fitem%20rdfs%3Alabel%20%3Flabel_es%20filter%20%28lang%28%3Flabel_es%29%20%3D%20%22es%22%29.%0A%7D%0AGROUP%20BY%20%3Fcode%20%3Fitem%20%3Flabel_en%20%3Flabel_es%0AORDER%20BY%20%3Fcode%0A) - code,item,label_en,label_es,local_id,osmId_min <br/>revisado. Local_id é CUT.
@@ -101,7 +103,7 @@ PREPARE tmp1_ins_select (text) AS
    osm_id, jurisd_base_id, jurisd_local_id, name, parent_abbrev, abbrev, wikidata_id, lexlabel,
    isolabel_ext, ddd, info,admin_level,parent_id, name_en
  )
- SELECT COALESCE(osm_id,-wikidata_id),
+ SELECT COALESCE(osmId_min,-wikidata_id),
         t2.jurisd_base_id,        
         iif(local_id is not null,local_id::bigint, wikidata_id) jurisd_local_id,
         COALESCE(label_es,label_en) as name,
@@ -110,28 +112,28 @@ PREPARE tmp1_ins_select (text) AS
         wikidata_id,
         lower(abbrev_code) as lexlabel, -- replace(lower(code,'-',';'))
         code as isolabel_ext, 
-        null as ddd,                    -- replace(tel_ccc,'+','')::int
-        NULL::jsonb as info, 
-        2 as admin_level,
-        NULL::bigint as parent_id,
+        replace(ldc,'+','')::int as ddd,
+        NULL::jsonb as info,
+        4 as admin_level,
+        t2.parentid as parent_id,
         label_en as name_en
   FROM (
     SELECT *,  regexp_replace(code,'^[A-Z][A-Z]\-','') as abbrev_code,
            replace(item,'http://www.wikidata.org/entity/Q','')::bigint wikidata_id
     FROM tmp1_jur
   ) t1, (
-    SELECT jurisd_base_id, abbrev as pabbrev FROM optim.jurisdiction WHERE admin_level=2 AND abbrev=$1
+    SELECT osm_id as parentid, jurisd_base_id, abbrev as pabbrev FROM optim.jurisdiction WHERE admin_level=2 AND abbrev=$1
   ) t2;
 -----
-DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/CL-wdquery.csv' CSV HEADER;
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-CL.csv' CSV HEADER;
  EXECUTE tmp1_ins_select('CL');
-DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/CO-wdquery.csv' CSV HEADER;
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-CO.csv' CSV HEADER;
  EXECUTE tmp1_ins_select('CO');
-DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/EC-wdquery.csv' CSV HEADER;
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-EC.csv' CSV HEADER;
  EXECUTE tmp1_ins_select('EC');
-DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/PE-wdquery.csv' CSV HEADER;
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-PE.csv' CSV HEADER;
  EXECUTE tmp1_ins_select('PE');
-DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/VE-wdquery.csv' CSV HEADER;
+DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-VE.csv' CSV HEADER;
  EXECUTE tmp1_ins_select('VE');
 ```
 
