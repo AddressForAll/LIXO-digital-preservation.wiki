@@ -105,7 +105,7 @@ PREPARE tmp1_ins_select (text) AS
  )
  SELECT COALESCE(osmId_min,-wikidata_id),
         t2.jurisd_base_id,        
-        iif(local_id is not null,local_id::bigint, wikidata_id) jurisd_local_id,
+        iif(local_id is not null,local_id::bigint, -wikidata_id) jurisd_local_id,
         COALESCE(label_es,label_en) as name,
         t2.pabbrev as parent_abbrev,
         abbrev_code as abbrev, 
@@ -132,9 +132,23 @@ DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-CO.csv' CSV HEADER;
 DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-EC.csv' CSV HEADER;
  EXECUTE tmp1_ins_select('EC');
 DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-PE.csv' CSV HEADER;
- EXECUTE tmp1_ins_select('PE');
+ EXECUTE tmp1_ins_select('PE');  -- duplicacao do CAL, Provincia constitucional del Callao
 DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-VE.csv' CSV HEADER;
  EXECUTE tmp1_ins_select('VE');
+```
+## Verificação SQL
+```sql
+WITH RECURSIVE rec_ids AS (
+   SELECT osm_id FROM optim.jurisdiction
+     WHERE admin_level=2 AND abbrev IN ('BR','CL','CO','EC','PE','VE')
+   UNION ALL
+   SELECT sa.osm_id
+    FROM optim.jurisdiction AS sa
+    JOIN rec_ids ON rec_ids.osm_id = sa. parent_id
+)
+SELECT isolabel_ext, osm_id, abbrev, name, parent_id, wikidata_id, jurisd_base_id, jurisd_local_id
+FROM optim.jurisdiction
+WHERE osm_id IN (SELECT osm_id FROM rec_ids) order by 1;
 ```
 
 ## Verificação das fontes do OSM
