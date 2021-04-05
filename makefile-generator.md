@@ -42,3 +42,21 @@ Exemplo de Santos, pk22. *box_km2 = 636.1*.
 
 * Detectando formato retangular dos lotes ou quadras (estes podem ter centroide projetado na rua diretamente). https://gist.github.com/ppKrauss/3810651
 * ...
+
+## Carga de GeoJSON
+Ver erro "No space left on device" em https://stackoverflow.com/a/50835983/287948
+
+```sh
+psql ingest2 -c "                           
+create table curitiba_pts AS
+ select (properties->'gid')::bigint as gid, properties - 'gid' AS properties, geom
+ from  geojson_readfile_features('/tmp/pg_io/num_predial_curitiba_201902_distancia_20metros_eixo_rua.geojson') LIMIT 1000
+;
+"
+```
+
+Uma das alternativas seria explodir o JSON em partes para não ter esse problema.
+
+Ver https://stedolan.github.io/jq/
+e exemplos de pipes em  https://unix.stackexchange.com/questions/435413/using-jq-within-pipe-chain-produces-no-output
+e 
