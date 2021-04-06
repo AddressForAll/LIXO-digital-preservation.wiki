@@ -58,5 +58,44 @@ create table curitiba_pts AS
 Uma das alternativas seria explodir o JSON em partes para não ter esse problema.
 
 Ver https://stedolan.github.io/jq/
-e exemplos de pipes em  https://unix.stackexchange.com/questions/435413/using-jq-within-pipe-chain-produces-no-output
-e 
+e exemplos de pipes em  https://unix.stackexchange.com/questions/435413/using-jq-within-pipe-chain-produces-no-output  ...
+
+NOVA LIB:
+```sql
+CREATE SCHEMA IF NOT EXISTS ingest;
+
+create table ingest.feature_type (
+  ftid smallint PRIMARY KEY NOT NULL,
+  ftname text NOT NULL CHECK(lower(ftname)=ftname), 
+  geomtype text NOT NULL CHECK(lower(geomtype)=geomtype),
+  info jsonb, 
+  UNIQUE (ftname)
+);
+insert into ingest.feature_type VALUES 
+  (1,'address-full',    'point',     '{"description":"Address point with all attributes, via_name and number."}'::jsonb),
+  (2,'address-extvia',  'point',     '{"description":"Address point with number but external via metadata."}'::jsonb),
+  (3,'address-novia',   'point',     '{"description":"Address point with number but no via metadata."}'::jsonb),
+  (4,'address-ext',     'point',     '{"description":"Address point-only, all metadata external."}'::jsonb),
+  (5,'address-none',    'point',     '{"description":"Address point-only, no metadata."}'::jsonb),
+
+  (11,'via-full',       'line',      '{"description":"Via line with official name and optional code, as attributes"}'::jsonb),
+  (12,'via-ext',        'line',      '{"description":"Via line with external metadata"}'::jsonb),
+  (13,'via-none',       'line',      '{"description":"Via line with no metadata"}'::jsonb),
+
+  (21,'building-full',   'poly',    '{"description":"Building polygon with all attributes, via_name and number."}'::jsonb),
+  (22,'building-extvia', 'poly',    '{"description":"Building polygon with number but external via metadata."}'::jsonb),
+  (23,'building-novia',  'poly',    '{"description":"Building polygon with number but no via metadata."}'::jsonb),
+  (24,'building-ext',    'poly',    '{"description":"Building polygon-only, all metadata external."}'::jsonb),
+  (25,'building-none',   'poly',    '{"description":"Building polygon-only, no metadata."}'::jsonb),
+
+  (31,'lot-full',   'poly',    '{"description":"Lot polygon with all attributes, main via_name and number."}'::jsonb),
+  (32,'lot-extvia', 'poly',    '{"description":"Building polygon with main number but external via metadata."}'::jsonb),
+  (33,'lot-novia',  'poly',    '{"description":"Building polygon with main number but no via metadata."}'::jsonb),
+  (34,'lot-ext',    'poly',    '{"description":"Building polygon-only, all metadata external."}'::jsonb),
+  (35,'lot-none',   'poly',    '{"description":"Building polygon-only, no metadata."}'::jsonb),
+;
+create table ingest.geojson_file (file_id serial, file_meta jsonb);
+create table ingest.geojson_features_raw (file_id int, feature_id int, feature_type text, properties jsonb, jgeom jsonb);
+
+
+```
