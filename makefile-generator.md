@@ -106,27 +106,60 @@ INSERT INTO ingest.feature_type VALUES
 ;
 
 CREATE TABLE ingest.file (
-  file_id serial,
+  file_id serial NOT NULL PRIMARY KEY,
+  ftid smallint NOT NULL REFERENCES ingest.feature_type(ftid),
   file_type text,  -- csv, geojson, shapefile, etc.
   file_meta jsonb
 );
 
 CREATE TABLE ingest.tmp_geojson_feature (
-  file_id int,
-  ftid smallint,
+  file_id int NOT NULL REFERENCES ingest.file(file_id),
   feature_id int,
   feature_type text,
   properties jsonb,
   jgeom jsonb,
-  UNIQUE(file_id,ftid,feature_id)
+  UNIQUE(file_id,feature_id)
 );
 
 CREATE TABLE ingest.feature (
-  file_id int NOT NULL,
-  ftid smallint NOT NULL REFERENCES ingest.feature_type(ftid),
+  file_id int NOT NULL REFERENCES ingest.file(file_id),
   feature_id int NOT NULL,
   properties jsonb,
   geom geometry,
-  UNIQUE(file_id,ftid,feature_id)
+  UNIQUE(file_id,feature_id)
 );
+-----
+
+CREATE or replace FUNCTION ingest.geojson_load(
+    p_file text,      -- absolute path and filename, test with '/tmp/pg_io/EXEMPLO3.geojson'
+    p_ftid int,  -- REFERENCES ingest.feature_type(ftid)
+    p_ftype text DEFAULT NULL
+) RETURNS text AS $f$
+  WITH fins AS (
+    INSERT INTO ingest.file(ftid,file_type,file_meta)
+       SELECT p_ftid::smallint, COALESCE( p_ftype, substring(p_file from '[^\.]+$') ),
+              geojson_readfile_headers(p_file)
+    RETURNING file_id
+  ),
+  fid AS (SELECT file_id FROM fins),
+  jins AS (
+   INSERT INTO ingest.tmp_geojson_feature
+     SELECT * 
+     FROM geojson_readfile_features_jgeom(p_file, (SELECT file_id FROM fid) )
+   RETURNING 1
+  ),
+  ins AS (
+   INSERT INTO ingest.feature
+     SELECT file_id, feature_id, properties, ST_GeomFromGeoJSON(jgeom)
+     FROM ingest.tmp_geojson_feature
+     WHERE file_id = (SELECT file_id FROM fid)
+   RETURNING 1
+  )
+  SELECT 'Inserted in tmp_geojson_feature '|| (SELECT COUNT(*) FROM jins) 
+         ||' items from file_id '|| (SELECT file_id FROM fid) ||'.'
+         ||E'\n In feature '|| (SELECT COUNT(*) FROM ins) ||' items.'
+  ;
+$f$ LANGUAGE SQL;
+
+
 ```
