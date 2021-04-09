@@ -43,6 +43,17 @@ Exemplo de Santos, pk22. *box_km2 = 636.1*.
 * Detectando formato retangular dos lotes ou quadras (estes podem ter centroide projetado na rua diretamente). https://gist.github.com/ppKrauss/3810651
 * ...
 
+## Preparo do GeoJSON
+Nunca esquecer que Prefeituras (gov.br) são Microsoft, e Microsoft não respeita padrões, dificulta ainda hoje os usuários a produzirem texto aberto interoperável UTF8, [o usual é  Windows-1252](https://superuser.com/a/609056/276588)
+
+1. aplicar dos2unix
+2. verificar encode
+3. aplicar inconv ou similar
+
+```
+file -i num_predial_curitiba_201902_distancia_20metros_eixo_rua.geojson 
+num_predial_curitiba_201902_distancia_20metros_eixo_rua.geojson: text/plain; charset=utf-8
+```
 ## Carga de GeoJSON
 Ver erro "No space left on device" em https://stackoverflow.com/a/50835983/287948
 
