@@ -128,38 +128,53 @@ CREATE TABLE ingest.feature (
   geom geometry,
   UNIQUE(file_id,feature_id)
 );
+
 -----
-
 CREATE or replace FUNCTION ingest.geojson_load(
-    p_file text,      -- absolute path and filename, test with '/tmp/pg_io/EXEMPLO3.geojson'
+    p_file text, -- absolute path and filename, test with '/tmp/pg_io/EXEMPLO3.geojson'
     p_ftid int,  -- REFERENCES ingest.feature_type(ftid)
-    p_ftype text DEFAULT NULL
+    p_ftype text DEFAULT NULL,
+    p_to4326 boolean DEFAULT true
 ) RETURNS text AS $f$
-  WITH fins AS (
-    INSERT INTO ingest.file(ftid,file_type,file_meta)
-       SELECT p_ftid::smallint, COALESCE( p_ftype, substring(p_file from '[^\.]+$') ),
-              geojson_readfile_headers(p_file)
-    RETURNING file_id
-  ),
-  fid AS (SELECT file_id FROM fins),
-  jins AS (
-   INSERT INTO ingest.tmp_geojson_feature
+
+  DECLARE
+    q_file_id integer;
+    jins_count bigint;
+    q_ret text;
+  BEGIN
+ 
+  INSERT INTO ingest.file(ftid,file_type,file_meta)
+     SELECT p_ftid::smallint,
+            COALESCE( p_ftype, substring(p_file from '[^\.]+$') ),
+            geojson_readfile_headers(p_file)
+     RETURNING file_id INTO q_file_id;
+  
+  WITH jins AS (
+    INSERT INTO ingest.tmp_geojson_feature
      SELECT * 
-     FROM geojson_readfile_features_jgeom(p_file, (SELECT file_id FROM fid) )
-   RETURNING 1
-  ),
-  ins AS (
-   INSERT INTO ingest.feature
-     SELECT file_id, feature_id, properties, ST_GeomFromGeoJSON(jgeom)
-     FROM ingest.tmp_geojson_feature
-     WHERE file_id = (SELECT file_id FROM fid)
-   RETURNING 1
-  )
-  SELECT 'Inserted in tmp_geojson_feature '|| (SELECT COUNT(*) FROM jins) 
-         ||' items from file_id '|| (SELECT file_id FROM fid) ||'.'
-         ||E'\n In feature '|| (SELECT COUNT(*) FROM ins) ||' items.'
-  ;
-$f$ LANGUAGE SQL;
-
-
+     FROM geojson_readfile_features_jgeom(p_file, q_file_id )
+    RETURNING 1
+   ) 
+   SELECT COUNT(*) FROM jins INTO jins_count;
+   
+  WITH ins2 AS (
+    INSERT INTO ingest.feature
+     SELECT file_id, feature_id, properties, 
+            CASE WHEN p_to4326 AND ST_SRID(geom)!=4326 THEN ST_Transform(geom,4326) ELSE geom END
+     FROM (
+       SELECT file_id, feature_id, properties,
+              ST_GeomFromGeoJSON(jgeom) geom
+       FROM ingest.tmp_geojson_feature
+       WHERE file_id = q_file_id
+     ) t
+    RETURNING 1
+   )
+   SELECT 'Inserted in tmp '|| jins_count ||' items from file_id '|| q_file_id
+         ||E'.\nInserted in feature '|| (SELECT COUNT(*) FROM ins2) ||' items.'
+         INTO q_ret;
+         
+  DELETE FROM ingest.tmp_geojson_feature WHERE file_id = q_file_id;
+  RETURN q_ret;
+ END;
+$f$ LANGUAGE PLpgSQL;
 ```
