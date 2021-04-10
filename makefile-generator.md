@@ -1,8 +1,11 @@
 Usando `pip3 install chevron` e [Mustache](https://en.wikipedia.org/wiki/Mustache_(template_system)) para os templates de makefile.
 
+## Profile
+Lembretes para se cararacterizar o perfil  do dado ingerido. 
 ```sql
 -- BOX_AREA in km2 = select round(st_area(ST_OrientedEnvelope(st_collect(ST_Transform(geom,4326))),true)/1000000,1) as box_km2 FROM eixos;
-
+-- amostragem:
+select properties from ingest.feature TABLESAMPLE BERNOULLI ( 100*3.0/(select count(*) from ingest.feature)  );
 -- Charateristic size, c, and its statistical profile on the geometric transformation.
 -- LINE: 
 SELECT  COUNT(*)  n, -- box_area? box_diagonal
