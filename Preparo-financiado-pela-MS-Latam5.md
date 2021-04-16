@@ -87,12 +87,18 @@ mv getWikidata.sh /tmp/pg_io/
 cd /tmp/pg_io/
 sh getWikidata.sh   # gera cada um dos arquivos "wdquery-{{code}}.csv"
 ```
-
+Preparo: por exemplo base ingest2 sendo preparada.
+```sh
+psql "postgres://postgres@localhost/ingest2" -c "CREATE SCHEMA IF NOT EXISTS optim; DROP TABLE optim.jurisdiction;" 
+pg_dump --format plain --table optim.jurisdiction "postgres://postgres@localhost/dl03t_main" \
+    | psql "postgres://postgres@localhost/ingest2"
+```
 Exportação: 
 
 1. Ao rodar `getWikidata.sh` são criados os arquivos CSV: CL-wdquery.csv  CO-wdquery.csv  EC-wdquery.csv  PE-wdquery.csv  VE-wdquery.csv.
 2. SQL Load: 
 ```sql
+CREATE SCHEMA IF NOT EXISTS optim; -- for pg_dump. Before transfer, ALTER SCHEMA optim RENAME TO ingest_optim;
 DROP TABLE tmp1_jur;
 CREATE TABLE tmp1_jur (
    code text,item text,label_en text,label_es text, local_id text, osmId_min bigint, ldc text
@@ -136,7 +142,9 @@ DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-PE.csv' CSV HEADER;
 DELETE FROM tmp1_jur; COPY tmp1_jur FROM '/tmp/pg_io/wdquery-VE.csv' CSV HEADER;
  EXECUTE tmp1_ins_select('VE');
 ```
+
 ## Verificação SQL
+
 ```sql
 WITH RECURSIVE rec_ids AS (
    SELECT osm_id FROM optim.jurisdiction
@@ -146,10 +154,12 @@ WITH RECURSIVE rec_ids AS (
     FROM optim.jurisdiction AS sa
     JOIN rec_ids ON rec_ids.osm_id = sa. parent_id
 )
-SELECT isolabel_ext, osm_id, abbrev, name, parent_id, wikidata_id, jurisd_base_id, jurisd_local_id
+SELECT isolabel_ext,  osm_id, abbrev, name, name_en, parent_id, lexlabel, wikidata_id, jurisd_base_id, jurisd_local_id, admin_level
 FROM optim.jurisdiction
 WHERE osm_id IN (SELECT osm_id FROM rec_ids) order by 1;
 ```
+
+Ver `make jurisdiction_iso_run` em https://github.com/AddressForAll/digital-preservation/blob/master/src/makefile 
 
 ## Verificação das fontes do OSM
 * CL: ...
