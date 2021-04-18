@@ -173,3 +173,36 @@ Ver `make jurisdiction_iso_run` em https://github.com/AddressForAll/digital-pres
 * https://www.wikidata.org/wiki/Property:P8119
 * locator https://www.wikidata.org/wiki/Property:P242
 
+## NEWS
+
+```sql
+UPDATE optim.jurisdiction set info=COALESCE(info,'{}'::jsonb)|| jsonb_build_object('wikidataid_admin4prop','P6929')
+  WHERE admin_level=2 AND jurisd_base_id>0 and abbrev='CL';
+UPDATE optim.jurisdiction set info=COALESCE(info,'{}'::jsonb)|| jsonb_build_object('wikidataid_admin4prop','P844')
+  WHERE admin_level=2 AND jurisd_base_id>0 and abbrev='PE';
+-- Brasil só tem municipal , https://www.wikidata.org/wiki/Property:P1585
+
+SELECT volat_file_write(  '/tmp/pg_io/test.sh', string_agg(sh_line,E'\n') ) as sh_file_write_msg
+FROM (
+ SELECT format(
+   E'python3 run_mustache.py --json_inline=\'{"code":"%s","country_wd_id":"Q%s","name":"%s"%s}\' -t getWikidata.mustache >> getWikidata.sh',
+   abbrev, wikidata_id, name_en, 
+   CASE WHEN info?'wikidataid_admin4prop' THEN ',"local_prop":"P'|| (info->>'wikidataid_admin4prop')  ||'"' ELSE '' END 
+ ) AS sh_line
+ FROM optim.jurisdiction
+ WHERE admin_level=2 AND jurisd_base_id>0
+ ORDER BY abbrev
+) t;
+-- sh /tmp/pg_io/test.sh
+
+-- depois `mkdir /tmp/pg_io/jurisdictions/; chmod 777 /tmp/pg_io/jurisdictions/` 
+-- para cada um criar 
+COPY (
+  SELECT osm_id, parent_id, jurisd_base_id, jurisd_local_id,
+       name, name_en, parent_abbrev, abbrev, wikidata_id,
+       lexlabel, isolabel_ext, ddd, info
+  FROM optim.jurisdiction
+  WHERE isolabel_ext like 'CL-%' and admin_level=4
+) TO '/tmp/pg_io/jurisdictions/cl-jurisdictionLevel4.csv' CSV HEADER
+;
+```
