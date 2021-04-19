@@ -213,3 +213,27 @@ WITH t AS (
    $$ 
 ) FROM t;
 ```
+Finalização:
+```sh
+git clone http://git.AddressForAll.org/digital-preservation-VE.git
+mkdir -p /opt/gits/_dgp/digital-preservation-VE/data
+mkdir -p /opt/gits/_dgp/digital-preservation-VE/data/in
+cp  /tmp/pg_io/jurisdictions/ve-jurisdictionLevel4.csv /opt/gits/_dgp/digital-preservation-VE/data/in
+cd /opt/gits/_dgp/digital-preservation-VE
+git pull
+git commit -m "add jurisdictions level-4"
+git push
+
+
+git clone http://git.AddressForAll.org/digital-preservation-CL.git
+mkdir -p /opt/gits/_dgp/digital-preservation-CL/data
+mkdir -p /opt/gits/_dgp/digital-preservation-CL/data/in
+cp  /tmp/pg_io/jurisdictions/cl-jurisdictionLevel4.csv /opt/gits/_dgp/digital-preservation-CL/data/in
+cd /opt/gits/_dgp/digital-preservation-CL
+git status
+git commit -m "typo"
+git push
+
+# ...
+```
+
