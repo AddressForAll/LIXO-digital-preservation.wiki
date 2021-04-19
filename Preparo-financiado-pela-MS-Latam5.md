@@ -185,7 +185,7 @@ UPDATE optim.jurisdiction set info=COALESCE(info,'{}'::jsonb)|| jsonb_build_obje
 SELECT volat_file_write(  '/tmp/pg_io/test.sh', string_agg(sh_line,E'\n') ) as sh_file_write_msg
 FROM (
  SELECT format(
-   E'python3 run_mustache.py --json_inline=\'{"code":"%s","country_wd_id":"Q%s","name":"%s"%s}\' -t getWikidata.mustache >> getWikidata.sh',
+   E'python3 /opt/gits/_dgp/digital-preservation/src/run_mustache.py --json_inline=\'{"code":"%s","country_wd_id":"Q%s","name":"%s"%s}\' -t /opt/gits/_dgp/digital-preservation/src/jurisdiction/getWikidata.mustache >> getWikidata.sh',
    abbrev, wikidata_id, name_en, 
    CASE WHEN info?'wikidataid_admin4prop' THEN ',"local_prop":"P'|| (info->>'wikidataid_admin4prop')  ||'"' ELSE '' END 
  ) AS sh_line
@@ -196,13 +196,20 @@ FROM (
 -- sh /tmp/pg_io/test.sh
 
 -- depois `mkdir /tmp/pg_io/jurisdictions/; chmod 777 /tmp/pg_io/jurisdictions/` 
--- para cada um criar 
-COPY (
-  SELECT osm_id, parent_id, jurisd_base_id, jurisd_local_id,
+-- para cada um criar
+WITH t AS (
+   SELECT osm_id, isolabel_ext
+   FROM optim.jurisdiction
+   WHERE admin_level=2 AND isolabel_ext IN ('BR','CL','CO','EC','PE','VE')
+)
+ SELECT copy_csv(
+   '/tmp/pg_io/jurisdictions/'|| lower(isolabel_ext) ||'-jurisdictionLevel4.csv',
+   $$
+   SELECT osm_id, parent_id, jurisd_base_id, jurisd_local_id,
        name, name_en, parent_abbrev, abbrev, wikidata_id,
-       lexlabel, isolabel_ext, ddd, info
-  FROM optim.jurisdiction
-  WHERE isolabel_ext like 'CL-%' and admin_level=4
-) TO '/tmp/pg_io/jurisdictions/cl-jurisdictionLevel4.csv' CSV HEADER
-;
+       lexlabel, isolabel_ext, ddd as phone_prefix, info
+   FROM optim.jurisdiction 
+   WHERE parent_id=$$|| osm_id ||$$ AND admin_level=4
+   $$ 
+) FROM t;
 ```
