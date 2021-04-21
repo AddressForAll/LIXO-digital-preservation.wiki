@@ -1,4 +1,9 @@
+Lembretes:
+* https://github.com/AddressForAll/digital-preservation-BR/blob/master/data/in/RS/PortoAlegre/_pk027/makefile
+* https://github.com/AddressForAll/WS/wiki/exemplo-1-de-Makefile,-endere%C3%A7os-de-BH
+
 ## RS-PortoAlegre pk27
+
 makefile de referência:
 1. testar reescrita para o novo modelo de dados
 2. simplificar e gerar por mustache+JSON.
