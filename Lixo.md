@@ -7,6 +7,13 @@ create extension pgcrypto;
 CREATE or replace FUNCTION sha256(p_bytea bytea) returns text AS $$
     SELECT encode(digest($1, 'sha256'), 'hex')
 $$ LANGUAGE SQL IMMUTABLE;
+
+SELECT format(
+  E'python3 run_mustache.py --json_inline=\'{"code":"%s","country_wd_id":"Q%s","name":"%s","local_prop":"P6929"}\''
+  ||' -t getWikidata.mustache > getWikidata.sh'
+FROM optim.jurisdiction
+WHERE admin_level=2 AND jurisd_base_id>0
+;
 ```
 
 * sha256_sum(file) = função  para administrar o file_system e eclusa... comparar o tempo de processamento entre o sum usual e o sum postgresl.
@@ -27,5 +34,6 @@ git add .
 git commit -m "add jurisdictions level-4"
 git push
 ```
+
 
 
