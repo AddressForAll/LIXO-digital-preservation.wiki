@@ -9,7 +9,8 @@ CREATE or replace FUNCTION sha256(p_bytea bytea) returns text AS $$
 $$ LANGUAGE SQL IMMUTABLE;
 
 SELECT format(
-  E'python3 run_mustache.py --json_inline=\'{"code":"%s","country_wd_id":"Q%s","name":"%s","local_prop":"P6929"}\''
+  'python3 run_mustache.py '
+  ||E'--json_inline=\'{"code":"%s","country_wd_id":"Q%s","name":"%s","local_prop":"P6929"}\''
   ||' -t getWikidata.mustache > getWikidata.sh'
 FROM optim.jurisdiction
 WHERE admin_level=2 AND jurisd_base_id>0
