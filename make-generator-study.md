@@ -2,6 +2,16 @@ Lembretes:
 * https://github.com/AddressForAll/digital-preservation-BR/blob/master/data/in/RS/PortoAlegre/_pk027/makefile
 * https://github.com/AddressForAll/WS/wiki/exemplo-1-de-Makefile,-endere%C3%A7os-de-BH
 
+## Decisões de projeto
+
+Decisão e justificativa:
+
+1. **usar YAML no lugar de JSON**:  são equivalentes (e intercambiáveis no Mustache); o arquivo de configuração precisa ser muito claro para todos, e esse "todos" do nosso público-alvo não é composto só de *nerds* (ver como [fica horrivel o JSON para não-nerds](https://github.com/openaddresses/openaddresses/blob/master/sources/de/berlin.json)); dois arquivos YAML podem ser facilmente concatenados pelo *bash* (comando `cat a b` universal do Unix) ao contrário do JSON. 
+
+2. **usar commom.yaml**: as configurações default podem vir a ser modificadas no futuro, importante que esta modificação não provoque impacto. Por ser YAML podemos simplesmente concatenar o commom com o local.
+
+3. **os arquivos YAML e Mustache são locais do país**:  a cada repositório de jurisdição (por exemplo [git.addressforall.org/digital-preservation-BR](http://git.addressforall.org/digital-preservation-BR)) criar a pasta `/src/maketemplates` para armazenar seus *makerefs*. 
+
 ## RS-PortoAlegre pk27
 
 makefile de referência:
