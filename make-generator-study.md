@@ -4,13 +4,19 @@ Lembretes:
 
 ## Decisões de projeto
 
-Decisão e justificativa:
+Decisão e justificativas, em ordem de relevância:
 
-1. **usar YAML no lugar de JSON**:  são equivalentes (e intercambiáveis no Mustache); o arquivo de configuração precisa ser muito claro para todos, e esse "todos" do nosso público-alvo não é composto só de *nerds* (ver como [fica horrivel o JSON para não-nerds](https://github.com/openaddresses/openaddresses/blob/master/sources/de/berlin.json)); dois arquivos YAML podem ser facilmente concatenados pelo *bash* (comando `cat a b` universal do Unix) ao contrário do JSON. 
+1. **usar YAML no lugar de JSON**: o padrão ainda é JSON, mas como são equivalentes (e intercambiáveis no Mustache) podemos adotar; o arquivo de configuração precisa ser muito claro para todos, e esse "todos" do nosso público-alvo não é composto só de *nerds* (ver como [fica horrivel o JSON para não-nerds](https://github.com/openaddresses/openaddresses/blob/master/sources/de/berlin.json)); dois arquivos YAML podem ser facilmente concatenados pelo *bash* (comando `cat a b` universal do Unix) ao contrário do JSON. 
 
-2. **usar commom.yaml**: as configurações default podem vir a ser modificadas no futuro, importante que esta modificação não provoque impacto. Por ser YAML podemos simplesmente concatenar o commom com o local.
+2. **usar commom.yaml**: as configurações default podem vir a ser modificadas no futuro, importante que esta modificação não provoque impacto. Por ser YAML podemos simplesmente concatenar o *commom* com o local.
 
 3. **os arquivos YAML e Mustache são locais do país**:  a cada repositório de jurisdição (por exemplo [git.addressforall.org/digital-preservation-BR](http://git.addressforall.org/digital-preservation-BR)) criar a pasta `/src/maketemplates` para armazenar seus *makerefs*. 
+
+4. O arquivo **`commom.yaml` precisa ser o mesmo para todos** os países: manter uma cópia principal de modelo em [git.addressforall.org/digital-preservation](http://git.addressforall.org/digital-preservation).
+
+5. O **versionamento** de *makefiles* e seus originadores (YAML e Mustache) é **controlado implicitamente pelo *git***: não haverão rótulos de versionamento exceto por ocasião de quebra de compatibilidade (regra abaixo do acréscimo de letra). A cada modificação de lógica é preciso realizar testes de regressão, integrais ou por amostragem, conforme o impacto esperado.
+
+6. Controle de **nome, identificação e link nos templates**: todos os nomes de arquivo seguem o URI-template `/src/maketemplates/make_ref{pkid}{versao}.mustache.mk`, onde `pkid` é o número do pacote usado como referência (primeira vez onde o template foi usado) e a `versao`  é a letra "a" ou sequência ("b", "c", ...) referente a um novo template que foi meramente inspirado no de mesmo nome, mas não guarda compatibilidade e portanto não substitui o anterior. Ambos devem ser preservados: no caso de um único usuário já sincornizado, não há motivo para criar um novo, fica armazenado no *git* como correção de *bug* estrutural. <br/>Os templates em futuras versões poderão ser otimizados por includes de fragmentos comuns.
 
 ## RS-PortoAlegre pk27
 
