@@ -1,4 +1,5 @@
 Lembretes:
+* ver também [[makefile generator]]
 * https://github.com/AddressForAll/digital-preservation-BR/blob/master/data/in/RS/PortoAlegre/_pk027/makefile
 * https://github.com/AddressForAll/WS/wiki/exemplo-1-de-Makefile,-endere%C3%A7os-de-BH
 
