@@ -19,6 +19,8 @@ Decisão e justificativas, em ordem de relevância:
 
 6. Controle de **nome, identificação e link nos templates**: todos os nomes de arquivo seguem o URI-template `/src/maketemplates/make_ref{pkid}{versao}.mustache.mk`, onde `pkid` é o número do pacote usado como referência (primeira vez onde o template foi usado) e a `versao`  é a letra "a" ou sequência ("b", "c", ...) referente a um novo template que foi meramente inspirado no de mesmo nome, mas não guarda compatibilidade e portanto não substitui o anterior. Ambos devem ser preservados: no caso de um único usuário já sincornizado, não há motivo para criar um novo, fica armazenado no *git* como correção de *bug* estrutural. <br/>Os templates em futuras versões poderão ser otimizados por includes de fragmentos comuns.
 
+7. **o JSON-schema do input é definido pelo template**: apesar do ideal é termos uma certa padronização, ela só vai se consolidar com o tempo, depois de diversos exemplos. Independente disso o identificador de JSON-schema é o identificador do primeiro template a utiliza-lo. Com o tempo, depois que estabilizarem, citar ID de JSON-schema nos templates para melhor controle.
+
 ## RS-PortoAlegre pk27
 
 makefile de referência:
