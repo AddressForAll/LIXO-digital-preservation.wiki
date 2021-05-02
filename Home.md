@@ -1,3 +1,6 @@
+Leia antes os [docs](https://github.com/AddressForAll/digital-preservation/tree/master/docs) do repositório, aqui apenas lixo e material em construção.
+
+-----
 
 Welcome to the `digital-preservation` wiki!
 
