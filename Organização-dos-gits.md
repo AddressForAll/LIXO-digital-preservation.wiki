@@ -9,9 +9,15 @@ Preparado | Em uso | Inicio uso | Link `git.AddressForAll.org` | Descrição
 -------------|--------|------------|-------|----
 75%          |50%     | 2020-12    | [/digital-preservation](http://git.AddressForAll.org/digital-preservation)| Metadados gerais da definição dos projetos e jurisdições.
 75%          |25%     | -    | [/digital-preservation-BR](http://git.AddressForAll.org/digital-preservation-BR)| metadados da jurisdição Brasil
+25%          |5%     | -    | [/digital-preservation-CL](http://git.AddressForAll.org/digital-preservation-CL)| metadados da jurisdição Chile
+25%          |5%     | -    | [/digital-preservation-CO](http://git.AddressForAll.org/digital-preservation-CO)| metadados da jurisdição Colômbia
+25%          |5%     | -    | [/digital-preservation-EC](http://git.AddressForAll.org/digital-preservation-EC)| metadados da jurisdição Equador
+25%          |5%     | -    | [/digital-preservation-PE](http://git.AddressForAll.org/digital-preservation-PE)| metadados da jurisdição Peru
+25%          |5%     | -    | [/digital-preservation-VE](http://git.AddressForAll.org/digital-preservation-VE)| metadados da jurisdição Venezuela
 25%          |0%     | -    | [/in-BR2020](http://git.AddressForAll.org/in-BR2020)| inputs de dados do Brasil preservados a partir de 2020 
 25%          |0%     | -    | [/out-A4A-BR2021](http://git.AddressForAll.org/out-A4A-BR2021)| ouput dos dados consolidados do projeto AddressForAll (A4A) com inicio em 2021.
 ... |...|...|...|...
+
 
 ## ESPECIFICAÇÃO
 
