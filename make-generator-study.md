@@ -21,6 +21,21 @@ Decisão e justificativas (quando mais de uma supor  ordem de relevância):
 
 7. o **JSON-schema do input** é **definido pelo template**: apesar do ideal é termos uma certa padronização, ela só vai se consolidar com o tempo, depois de diversos exemplos. Independente disso **o identificador de JSON-schema é o identificador do primeiro template a utiliza-lo**. Com o tempo, depois que estabilizarem, citar ID de JSON-schema nos templates para melhor controle.
 
+## Guia
+
+* O `make` precisa rodar sob o path da pasta dos metadados de preservação. Por exemplo para o *pack027* de Porto Alegre use `cd digital-preservation-BR/data/in/RS/PortoAlegre/_pk027`.
+
+* Inicie sempre conferindo se tudo atualizado, `make me`.
+
+* Se for fazer alterações no YAML cuidado, veja o guia, bastante sensível a erros de sintaxe ou falhas nos identificadores.
+
+* Para rodar por exemplo a carga do layer *geoaddress* confira o *make target* correspondente. No caso de Porto Alegre seria `make geoaddress-novia`.
+
+* Para rodar com uma base diferente da default, declare `pg_db` na linha de comando do *make*. Por exemplo para trocar para a base *lixo* use `make  pg_db=lixo`
+
+* Para rodar com um path de download dos pacotes diferente, declare `orig` na linha de comando. Por exemplo  `make  orig=/home/MeuNome/Downloads/`.
+
+
 ## RS-PortoAlegre pk27
 
 makefile de referência:
