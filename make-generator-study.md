@@ -23,6 +23,8 @@ Decisão e justificativas (quando mais de uma supor  ordem de relevância):
 
 ## Guia
 
+* Você pode rodar o **_make_ localmente**, com clones git na sua máquina, simulando o processo de recuperação do download e reprodução da geração dos dados filtrados.... Ou rodar o **_make_ no servidor**, já para traduzir (ou gerar) e testar o README.
+
 * O `make` precisa rodar sob o path da pasta dos metadados de preservação. Por exemplo para o *pack027* de Porto Alegre use `cd digital-preservation-BR/data/in/RS/PortoAlegre/_pk027`.
 
 * Inicie sempre conferindo se tudo atualizado, `make me`.
