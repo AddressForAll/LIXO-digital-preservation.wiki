@@ -21,6 +21,15 @@ Decisão e justificativas (quando mais de uma supor  ordem de relevância):
 
 7. o **JSON-schema do input** é **definido pelo template**: apesar do ideal é termos uma certa padronização, ela só vai se consolidar com o tempo, depois de diversos exemplos. Independente disso **o identificador de JSON-schema é o identificador do primeiro template a utiliza-lo**. Com o tempo, depois que estabilizarem, citar ID de JSON-schema nos templates para melhor controle.
 
+Algumas referências utilizadas para a decisão de projeto:
+* openaddresses:
+  - Guia geral em https://github.com/openaddresses/openaddresses/blob/master/CONTRIBUTING.md
+  - JSON-schema em https://github.com/openaddresses/openaddresses/blob/master/schema/source_schema.json
+
+* openaddresses com dados de endereço da Alemanha:
+  - https://github.com/openaddresses/openaddresses/blob/master/sources/de/berlin.json
+  - https://github.com/openaddresses/openaddresses/blob/master/sources/de/nw/city_of_cologne.json
+
 ## Guia
 
 * Você pode rodar o **_make_ localmente**, com clones git na sua máquina, simulando o processo de recuperação do download e reprodução da geração dos dados filtrados.... Ou rodar o **_make_ no servidor**, já para traduzir (ou gerar) e testar o README.
