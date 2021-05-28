@@ -11,11 +11,8 @@ To obtain lists with separators as:
 Use [this solution](https://stackoverflow.com/a/7591866/287948) to set the `last` one:
 
 ```python
-def items_setLast(x,label=''):
-   if label=='':
-      x[ len(x) - 1 ]['last'] = True
-   else:
-      x[label][ len(x[label]) - 1 ]['last'] = True
+def ms_items_setLast(x,lstLabel='last'):
+   x[ len(x) - 1 ][lstLabel] = True
 
 model = {
 "items": [
@@ -29,8 +26,8 @@ items= [
     {"name": "green"},
     {"name": "blue"}
 ]
-items_setLast(model,'items')
-items_setLast(items)
+ms_items_setLast(model['items'])
+ms_items_setLast(items)
 model
 items
 ```
