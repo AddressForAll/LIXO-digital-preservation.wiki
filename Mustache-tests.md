@@ -46,7 +46,7 @@ def ms_items_setLast(x,lstLabel='last'):
    x[ len(x) - 1 ][lstLabel] = True
 
 a_yaml_file = open('./make_conf.yaml')
-i = _load_data(a_yaml_file,'SafeLoader')
+i = _load_data(a_yaml_file)
 ms_items_setLast(i['files'])
 
 import chevron
