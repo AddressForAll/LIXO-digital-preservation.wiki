@@ -33,20 +33,23 @@ items
 ```
 Complete prepare:
 ```python3
-def _load_data(file, yaml_loader='SafeLoader'):
-    try:
-        import yaml
-        loader = getattr(yaml, yaml_loader)  # not tested
-        return yaml.load(file, Loader=loader)  # not tested
-    except ImportError:
-        import json
-        return json.load(file)
-
 def ms_items_setLast(x,lstLabel='last'):
    x[ len(x) - 1 ][lstLabel] = True
 
+def load_data(file, loaderName='SafeLoader'):
+    if loaderName=='csv':
+      print("em construcao CSV")
+    else:
+      try:
+        import yaml
+        loader = getattr(yaml, loaderName)  # not tested
+        return yaml.load(file, Loader=loader)  # not tested
+      except ImportError:
+        import json
+        return json.load(file)
+
 a_yaml_file = open('./make_conf.yaml')
-i = _load_data(a_yaml_file)
+i = load_data(a_yaml_file)
 ms_items_setLast(i['files'])
 
 import chevron
