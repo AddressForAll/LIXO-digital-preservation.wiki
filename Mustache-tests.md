@@ -50,7 +50,7 @@ i = _load_data(a_yaml_file,'SafeLoader')
 ms_items_setLast(i['files'])
 
 import chevron
-rr = chevron.render('{{#files}}{{name}}{{^last}}, {{/last}}{{/files}}',i)
+rr = chevron.render('{{#files}}{{p}}.{{name}}{{^last}}, {{/last}}{{/files}}',i)
 print(rr)
 ```
 
