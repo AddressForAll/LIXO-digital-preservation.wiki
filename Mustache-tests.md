@@ -33,7 +33,7 @@ items
 ```
 Complete prepare:
 ```python3
-def _load_data(file, yaml_loader):
+def _load_data(file, yaml_loader='SafeLoader'):
     try:
         import yaml
         loader = getattr(yaml, yaml_loader)  # not tested
