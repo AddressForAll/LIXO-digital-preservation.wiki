@@ -17,4 +17,5 @@ pck_id |  feature_type   | file_id | file_type | bbox_km2 |       vol       |  s
    58.1 | parcel_ext      |       2 | shp       | 520      | 227146 polygons | 194 km2
    58.1 | via_full        |       1 | shp       | 765      | 32119 segments  | 3256 km
 
-
+* [pk027](https://github.com/AddressForAll/digital-preservation-BR/tree/master/data/in/RS/PortoAlegre/_pk027) ([YAML](https://github.com/AddressForAll/digital-preservation-BR/tree/master/data/in/RS/PortoAlegre/_pk027/make_conf.yaml))
+* [pk058](https://github.com/AddressForAll/digital-preservation-BR/tree/master/data/in/SP/RibeiraoPreto/_pk058/) ([YAML](https://github.com/AddressForAll/digital-preservation-BR/tree/master/data/in/SP/RibeiraoPreto/_pk058/make_conf.yaml))
